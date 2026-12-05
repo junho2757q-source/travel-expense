@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>여행장부 — 가입 없는 여행 경비·현금 잔액 기록</title>
+<meta name="description" content="여행마다 환율을 직접 정해 두고, 금액과 분류만 눌러 지출을 기록하세요. 현금·카드 잔액과 원화 환산 합계를 한 화면에서 봅니다. 가입 없이 내 브라우저에만 저장되고 JSON·CSV로 백업할 수 있습니다.">
+<link rel="canonical" href="https://junho2757q-source.github.io/travel-expense/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="여행장부">
+<meta property="og:title" content="여행장부 — 가입 없는 여행 경비·현금 잔액 기록">
+<meta property="og:description" content="여행별 고정 환율, 현금·카드 잔액, 두 번 탭으로 끝나는 지출 입력. 기록은 내 브라우저에만 저장됩니다.">
+<meta property="og:url" content="https://junho2757q-source.github.io/travel-expense/">
+<meta property="og:image" content="https://junho2757q-source.github.io/travel-expense/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f2ec">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><button class="brand" data-act="home">여행장부</button><span class="note">가입 없음 · 이 기기에만 저장</span></header>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="tripForm">
+  <form method="dialog">
+    <h2 id="formTitle">새 여행</h2>
+    <label>여행 이름<input name="name" required maxlength="40" placeholder="예: 11월 오사카"></label>
+    <div class="row">
+      <label>통화<input name="currency" required list="curList" maxlength="3" autocapitalize="characters" placeholder="JPY"></label>
+      <label>환율 기준<select name="rateUnit"><option value="1">1단위당</option><option value="100">100단위당</option></select></label>
+    </div>
+    <label>환율 (원)<input name="rate" inputmode="decimal" placeholder="예: 100엔당 910"></label>
+    <p class="hint">실제로 환전한 환율을 적어 두세요. 나중에 고치면 모든 지출이 새 환율로 다시 계산됩니다.</p>
+    <div class="row">
+      <label>환전한 현금 <small>(외화)</small><input name="cashStart" inputmode="decimal" placeholder="0"></label>
+      <label>카드 충전액 <small>(외화)</small><input name="cardStart" inputmode="decimal" placeholder="0"></label>
+    </div>
+    <label>예산 <small>(원, 선택)</small><input name="budget" inputmode="numeric" placeholder="예: 1,000,000"></label>
+    <div class="row">
+      <label>시작일<input name="start" type="date"></label>
+      <label>종료일<input name="end" type="date"></label>
+    </div>
+    <p class="err" id="formErr"></p>
+    <div class="row end"><button value="cancel" formnovalidate class="ghost">취소</button><button value="ok" class="primary">저장</button></div>
+  </form>
+</dialog>
+<datalist id="curList"><option value="JPY"><option value="USD"><option value="EUR"><option value="VND"><option value="THB"><option value="TWD"><option value="CNY"><option value="HKD"><option value="SGD"><option value="PHP"><option value="GBP"><option value="AUD"><option value="KRW"></datalist>
+<input type="file" id="restoreFile" accept="application/json,.json" hidden>
+
+<noscript><p class="wrap">자바스크립트를 켜야 사용할 수 있습니다.</p></noscript>
+<script src="money.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
